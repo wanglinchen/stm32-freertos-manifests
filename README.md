@@ -17,15 +17,21 @@ repo init -u git@github.com:wanglinchen/stm32-freertos-manifests.git -b main
 repo sync -j4
 ```
 
-Windows 上如果没开「开发者模式」，`repo init` 会在建 `.git` 符号链接时失败（PermissionError: 客户端没有所需的特权）。
-两种解法，任选其一：
+Windows 上如果没开「开发者模式」，`repo init` 建 `.git` 符号链接时会失败（`PermissionError: 客户端没有所需的特权`），因为
+repo 默认用符号链接把各项目的 `.git` 指向 `.repo/projects/`。
 
-1. 设置 → 隐私和安全性 → 开发者选项 → 打开「开发人员模式」；
-2. 加 `--use-local-gitdirs` 让每个项目自带 `.git` 目录，不再用符号链接：
+推荐做法：设置 → 隐私和安全性 → 开发者选项 → 打开「开发人员模式」，之后按上面的命令直接 init 即可。
 
-   ```bash
-   repo init -u git@github.com:wanglinchen/stm32-freertos-manifests.git -b main --use-local-gitdirs
-   ```
+无法开开发者模式时的降级做法（本机采用）：
+
+```bash
+# 1) 让每个项目自带 .git 目录，不再用符号链接
+repo init -u git@github.com:wanglinchen/stm32-freertos-manifests.git -b main --use-local-gitdirs
+```
+
+但 `--use-local-gitdirs` 只覆盖普通项目，manifest 仓库 `.repo/manifests/.git` 仍走符号链接，
+需要在 repo 源码 `project.py::_createDotGit()` 的 `platform_utils.symlink(...)` 外层加一个
+`OSError errno==1` 时改用 `cmd /c mklink /J`（目录联接不需要任何特权）的回退分支。
 
 国内网络访问 gerrit.googlesource.com 会超时，用镜像：
 
