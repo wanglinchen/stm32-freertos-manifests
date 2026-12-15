@@ -17,11 +17,39 @@ repo init -u git@github.com:wanglinchen/stm32-freertos-manifests.git -b main
 repo sync -j4
 ```
 
+Windows 上如果没开「开发者模式」，`repo init` 会在建 `.git` 符号链接时失败（PermissionError: 客户端没有所需的特权）。
+两种解法，任选其一：
+
+1. 设置 → 隐私和安全性 → 开发者选项 → 打开「开发人员模式」；
+2. 加 `--use-local-gitdirs` 让每个项目自带 `.git` 目录，不再用符号链接：
+
+   ```bash
+   repo init -u git@github.com:wanglinchen/stm32-freertos-manifests.git -b main --use-local-gitdirs
+   ```
+
+国内网络访问 gerrit.googlesource.com 会超时，用镜像：
+
+```bash
+export REPO_URL=https://mirrors.tuna.tsinghua.edu.cn/git/git-repo   # bash
+$env:REPO_URL='https://mirrors.tuna.tsinghua.edu.cn/git/git-repo'   # PowerShell
+```
+
 ## 常用命令
 
 ```bash
-repo status                 # 各子仓库改动概览
+repo status                          # 各子仓库改动概览
 repo forall -c 'git status -s'
-repo start <feature> --all  # 各仓库同时开分支
-repo upload                 # 走 GitHub 时改用 repo forall -c 'git push'
+repo start <feature> --all           # 所有仓库同时开分支
+repo sync -j4                        # 更新所有仓库
 ```
+
+## 提交与推送
+
+清单里的 remote 名为 `github`（不是 `origin`），推送时显式指定：
+
+```bash
+cd boot && git push github main
+repo forall -c 'git push github HEAD:main'
+```
+
+`repo upload` 面向 Gerrit，本项目不走代码评审流程，直接用 `git push`。
