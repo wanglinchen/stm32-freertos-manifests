@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  stm32-freertos 工作区清单
+  用法:
+    repo init -u git@github.com:wanglinchen/stm32-freertos-manifests.git -b main
+    repo sync -j4
+-->
+<manifest>
+  <remote name="github" fetch="ssh://git@github.com/wanglinchen" />
+
+  <default remote="github" revision="main" sync-j="4" />
+
+  <project name="stm32-freertos-boot"    path="boot"    />
+  <project name="stm32-freertos-runtime" path="runtime" />
+</manifest>
