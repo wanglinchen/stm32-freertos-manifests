@@ -2,6 +2,8 @@
 
 STM32F429 + FreeRTOS 双镜像工程的 [repo](https://gerrit.googlesource.com/git-repo/) 清单仓库。
 
+> 工程入口页 / 仓库总览：https://github.com/wanglinchen/stm32-freertos
+
 ## 工作区结构
 
 | 路径 | 仓库 | 说明 |
