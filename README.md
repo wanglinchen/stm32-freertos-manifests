@@ -8,6 +8,7 @@ STM32F429 + FreeRTOS 双镜像工程的 [repo](https://gerrit.googlesource.com/g
 | --- | --- | --- |
 | `boot/` | stm32-freertos-boot | Bootloader 镜像（apl / bsl / fml / project / scripts / tools） |
 | `runtime/` | stm32-freertos-runtime | 应用镜像（apl / bsl / fml / hal / osl / project / scripts / tools） |
+| `docs/` | stm32-freertos-docs | boot 与 runtime 共享文档（架构 / 协议 / 硬件 / 评审） |
 
 ## 拉取工作区
 

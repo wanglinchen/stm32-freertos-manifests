@@ -12,4 +12,5 @@
 
   <project name="stm32-freertos-boot"    path="boot"    />
   <project name="stm32-freertos-runtime" path="runtime" />
+  <project name="stm32-freertos-docs"    path="docs"    />
 </manifest>
