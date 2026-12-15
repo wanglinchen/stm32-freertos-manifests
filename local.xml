@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   本地裸库（server）模式清单，用于离线 / 内网拉取。
-  D:\Users\Server 下是各仓库的裸库副本，由 git push 同步。
+  D:\Users\Server\stm32-freertos 下是各仓库的裸库副本，由 git push 同步。
 
   用法:
-    repo init -u file:///D:/Users/Server/stm32-freertos-manifests.git -b main -m local.xml
+    repo init -u file:///D:/Users/Server/stm32-freertos/stm32-freertos-manifests.git -b main -m local.xml
     repo sync -j4
 -->
 <manifest>
-  <remote name="local" fetch="file:///D:/Users/Server" />
+  <remote name="local" fetch="file:///D:/Users/Server/stm32-freertos" />
 
   <default remote="local" revision="main" sync-j="4" />
 

@@ -69,23 +69,23 @@ repo forall -c 'git push github HEAD:main'
 | 远端 | 地址 |
 | --- | --- |
 | `github` | `ssh://git@github.com/wanglinchen/<repo>` |
-| `server` | `file:///D:/Users/Server/<repo>.git`（裸库） |
+| `server` | `file:///D:/Users/Server/stm32-freertos/<repo>.git`（裸库） |
 
 实现方式是给 `github` 挂两个 `pushurl`：
 
 ```bash
 git config --add remote.github.pushurl ssh://git@github.com/wanglinchen/<repo>
-git config --add remote.github.pushurl file:///D:/Users/Server/<repo>.git
-git remote add server file:///D:/Users/Server/<repo>.git   # 只用于本地快速 fetch
+git config --add remote.github.pushurl file:///D:/Users/Server/stm32-freertos/<repo>.git
+git remote add server file:///D:/Users/Server/stm32-freertos/<repo>.git   # 只用于本地快速 fetch
 ```
 
 只想推本地（GitHub 不通时）：`git push server main`。
 
 ### 本地裸库模式
 
-`local.xml` 把 fetch 指到 `D:\Users\Server`，不碰网络也能拉起完整工作区：
+`local.xml` 把 fetch 指到 `D:\Users\Server\stm32-freertos`，不碰网络也能拉起完整工作区：
 
 ```bash
-repo init -u file:///D:/Users/Server/stm32-freertos-manifests.git -b main -m local.xml
+repo init -u file:///D:/Users/Server/stm32-freertos/stm32-freertos-manifests.git -b main -m local.xml
 repo sync -j4
 ```
