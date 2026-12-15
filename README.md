@@ -61,3 +61,31 @@ repo forall -c 'git push github HEAD:main'
 ```
 
 `repo upload` 面向 Gerrit，本项目不走代码评审流程，直接用 `git push`。
+
+### 双远端：GitHub + 本地裸库
+
+每个项目配置了两个目的地，`git push github main` 会**同时**推到两边：
+
+| 远端 | 地址 |
+| --- | --- |
+| `github` | `ssh://git@github.com/wanglinchen/<repo>` |
+| `server` | `file:///D:/Users/Server/<repo>.git`（裸库） |
+
+实现方式是给 `github` 挂两个 `pushurl`：
+
+```bash
+git config --add remote.github.pushurl ssh://git@github.com/wanglinchen/<repo>
+git config --add remote.github.pushurl file:///D:/Users/Server/<repo>.git
+git remote add server file:///D:/Users/Server/<repo>.git   # 只用于本地快速 fetch
+```
+
+只想推本地（GitHub 不通时）：`git push server main`。
+
+### 本地裸库模式
+
+`local.xml` 把 fetch 指到 `D:\Users\Server`，不碰网络也能拉起完整工作区：
+
+```bash
+repo init -u file:///D:/Users/Server/stm32-freertos-manifests.git -b main -m local.xml
+repo sync -j4
+```
