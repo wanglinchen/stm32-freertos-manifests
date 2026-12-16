@@ -16,4 +16,7 @@
   <project name="stm32-freertos-runtime"   path="runtime"   />
   <project name="stm32-freertos-docs"      path="docs"      />
   <project name="stm32-freertos-workspace" path="workspace" />
+  <project name="stm32-freertos-scripts"   path="scripts"   />
+  <project name="stm32-freertos-tools"     path="tools"     />
+  <project name="stm32-freertos-out"       path="out"       />
 </manifest>
